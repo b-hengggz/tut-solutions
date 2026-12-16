@@ -55,10 +55,15 @@ def footer(canvas, doc):
     canvas.restoreState()
 
 OUTPUT_PDF = r"<OUTPUT PATH HERE>.pdf"
+PDF_AUTHOR = "ILMUcode"   # change to your name if you want a different metadata author
+
+_labs = sorted({q['lab'] for q in QUESTIONS})
+_labs_str = " & ".join(str(l) for l in _labs) if len(_labs) <= 3 \
+        else ", ".join(str(l) for l in _labs[:-1]) + " & " + str(_labs[-1])
 
 doc = BaseDocTemplate(OUTPUT_PDF,
-                      pagesize=A4, title="WIX1002 Lab 2, 4 & 5 - Questions, Answers and Explanations",
-                      author="ILMUcode", subject="Java tutorial solutions with explanations",
+                      pagesize=A4, title="WIX1002 Lab %s - Questions, Answers and Explanations" % _labs_str,
+                      author=PDF_AUTHOR, subject="Java tutorial solutions with explanations",
                       leftMargin=20 * mm, rightMargin=20 * mm, topMargin=18 * mm, bottomMargin=20 * mm)
 frame = Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height, id='f')
 doc.addPageTemplates([PageTemplate(id='main', frames=[frame], onPage=footer)])
